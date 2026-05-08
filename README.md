@@ -1,6 +1,5 @@
-# node-mvc
+# Node API
 
-````md
 ## Project Setup Commands
 
 ### Install dependencies
