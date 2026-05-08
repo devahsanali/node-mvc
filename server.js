@@ -1,10 +1,8 @@
-const http = require('http');
+const app = require('./src/app');
+const env = require("./src/config/env");
 
-const server = http.createServer((req, res) => {
-  res.write('Hello from core Node.js!');
-  res.end();
-});
+const PORT = env.PORT;
 
-server.listen(3000, () => {
-  console.log('Server is running on http://localhost:3000');
+app.listen(PORT, () => {
+  console.log(`Server running on port ${PORT}`);
 });

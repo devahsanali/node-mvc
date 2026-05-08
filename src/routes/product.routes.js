@@ -1,0 +1,28 @@
+const express = require('express');
+const router = express.Router();
+
+const controller = require('../controllers/product.controller');
+
+const validate = require('../middlewares/validate.middleware');
+
+const productSchema = require('../validations/product.validation');
+
+router.post(
+    '/',
+    validate(productSchema),
+    controller.create
+);
+
+router.get('/', controller.getAll);
+
+router.get('/:id', controller.getOne);
+
+router.put(
+    '/:id',
+    validate(productSchema),
+    controller.update
+);
+
+router.delete('/:id', controller.remove);
+
+module.exports = router;
