@@ -7,6 +7,11 @@ const validate = require('../middlewares/validate.middleware');
 
 const productSchema = require('../validations/product.validation');
 
+const authMiddleware = require('../middlewares/auth.middleware');
+
+// Protect all product routes with auth middleware
+router.use(authMiddleware);
+
 router.post(
     '/',
     validate(productSchema),

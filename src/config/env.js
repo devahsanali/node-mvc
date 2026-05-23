@@ -4,7 +4,8 @@ const requiredEnv = [
     'DB_HOST',
     'DB_USER',
     'DB_NAME',
-    'DB_PASSWORD'
+    'DB_PASSWORD',
+    'JWT_SECRET'
 ];
 
 requiredEnv.forEach((key) => {
@@ -18,5 +19,6 @@ module.exports = {
     DB_USER: process.env.DB_USER,
     DB_PASSWORD: process.env.DB_PASSWORD,
     DB_NAME: process.env.DB_NAME,
-    PORT: process.env.PORT || 3000
+    PORT: process.env.PORT || 3000,
+    JWT_SECRET: process.env.JWT_SECRET
 };
