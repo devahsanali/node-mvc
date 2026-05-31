@@ -1,12 +1,12 @@
 const db = require('../config/db');
 
-const insert = async ({ name, description, price }) => {
+const insert = async ({ name, description, price, image }) => {
     const query = `
-    INSERT INTO products (name, description, price)
-    VALUES (?, ?, ?)
+    INSERT INTO products (name, description, price, image)
+    VALUES (?, ?, ?, ?)
   `;
 
-    const [result] = await db.execute(query, [name, description, price]);
+    const [result] = await db.execute(query, [name, description, price, image || null]);
 
     return result;
 };
@@ -23,14 +23,14 @@ const findById = async (id) => {
     return rows[0];
 };
 
-const updateById = async (id, { name, description, price }) => {
+const updateById = async (id, { name, description, price, image }) => {
     const [result] = await db.execute(
         `
     UPDATE products
-    SET name = ?, description = ?, price = ?
+    SET name = ?, description = ?, price = ?, image = COALESCE(?, image)
     WHERE id = ?
     `,
-        [name, description, price, id]
+        [name, description, price, image || null, id]
     );
 
     return result;

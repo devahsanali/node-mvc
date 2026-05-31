@@ -2,7 +2,12 @@ const productService = require('../services/product.service');
 
 const create = async (req, res, next) => {
     try {
-        const product = await productService.createProduct(req.body);
+        const payload = {
+            ...req.body,
+            image: req.file ? `/uploads/products/${req.file.filename}` : undefined
+        };
+
+        const product = await productService.createProduct(payload);
 
         res.status(201).json(product);
     } catch (error) {
@@ -38,9 +43,14 @@ const getOne = async (req, res, next) => {
 
 const update = async (req, res, next) => {
     try {
+        const payload = {
+            ...req.body,
+            image: req.file ? `/uploads/products/${req.file.filename}` : undefined
+        };
+
         const result = await productService.updateProduct(
             req.params.id,
-            req.body
+            payload
         );
 
         if (result.affectedRows === 0) {

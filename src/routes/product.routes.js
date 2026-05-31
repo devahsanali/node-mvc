@@ -4,6 +4,7 @@ const router = express.Router();
 const controller = require('../controllers/product.controller');
 
 const validate = require('../middlewares/validate.middleware');
+const uploadImage = require('../middlewares/upload.middleware');
 
 const productSchema = require('../validations/product.validation');
 
@@ -14,6 +15,7 @@ router.use(authMiddleware);
 
 router.post(
     '/',
+    uploadImage,
     validate(productSchema),
     controller.create
 );
@@ -24,6 +26,7 @@ router.get('/:id', controller.getOne);
 
 router.put(
     '/:id',
+    uploadImage,
     validate(productSchema),
     controller.update
 );
